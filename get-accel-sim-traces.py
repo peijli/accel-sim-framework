@@ -8,7 +8,7 @@ import sys
 from subprocess import Popen, STDOUT
 
 VERSION = "1.1.0"
-WEB_DIRECTORY = "ftp://ftp.ecn.purdue.edu/tgrogers/accel-sim/traces/"
+WEB_DIRECTORY = "https://engineering.purdue.edu/tgrogers/accel-sim/traces"
 this_directory = os.path.dirname(os.path.realpath(__file__)) + "/"
 sys.path.insert(0, os.path.join(this_directory, "util", "job_launching"))
 import common

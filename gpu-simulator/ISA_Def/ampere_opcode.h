@@ -9,6 +9,10 @@
 #include "abstract_hardware_model.h"
 #include "trace_opcode.h"
 
+#define ADA_BINART_VERSION 89
+// TODO: placeholder for hopper and orin
+#define HOPPER_BINART_VERSION 90
+#define ORIN_BINART_VERSION 87
 #define AMPERE_RTX_BINART_VERSION 86
 #define AMPERE_A100_BINART_VERSION 80
 

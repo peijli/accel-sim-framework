@@ -1,5 +1,13 @@
 # Basefile Configs
 
+# Hopper
+H100:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM90_H100/gpgpusim.config"
+
+# Ada
+RTX4090:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM89_RTX4090/gpgpusim.config"
+
 # Pascal
 TITANX:
     base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM6_TITANX/gpgpusim.config"

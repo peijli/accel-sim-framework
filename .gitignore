@@ -12,3 +12,4 @@ util/job_launching/*.txt
 .vscode/*
 extern
 gpu-simulator/accel_sim.pyi
+util/tracer_nvbit/nvbit_release

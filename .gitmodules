@@ -1,0 +1,6 @@
+[submodule "gpu-simulator/gpgpu-sim"]
+	path = gpu-simulator/gpgpu-sim
+	url = git@code.stanford.edu:peli/gpgpu-sim.git
+[submodule "util/Dockerfile"]
+	path = util/Dockerfile
+	url = https://github.com/accel-sim/Dockerfile.git

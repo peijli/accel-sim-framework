@@ -32,7 +32,7 @@ export ACCELSIM_ROOT="$( cd "$( dirname "$BASH_SOURCE" )" && pwd )"
 #   For development, we use our internal repo and the dev branch
 #       Ideally, when we release, it should be based off a GPGPU-Sim release.
 # export GPGPUSIM_REPO="${GPGPUSIM_REPO:=https://github.com/accel-sim/gpgpu-sim_distribution.git}"
-export GPGPUSIM_REPO="${GPGPUSIM_REPO:=git@code.stanford.edu:dsa-cache-lifetime-profiler/gpgpu-sim.git}"
+export GPGPUSIM_REPO="${GPGPUSIM_REPO:=git@code.stanford.edu:tambe-lab/gpgpu-sim.git}"
 export GPGPUSIM_BRANCH="${GPGPUSIM_BRANCH:=dev}"
 
 if [ $# = '1' ] ;

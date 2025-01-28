@@ -129,7 +129,7 @@ if not options.disable_nvprof:
 if options.nsight_profiler:
     if not any(
         [
-            os.path.isfile(os.path.join(p, "nv-nsight-cu-cli"))
+            os.path.isfile(os.path.join(p, "ncu"))
             for p in os.getenv("PATH").split(os.pathsep)
         ]
     ):
@@ -218,7 +218,7 @@ for bench in benchmarks:
                     + cuda_version
                     + '"; export CUDA_VISIBLE_DEVICES="'
                     + options.device_num
-                    + '" ; timeout 30m nv-nsight-cu-cli --metrics gpc__cycles_elapsed.avg,sm__cycles_elapsed.sum,smsp__inst_executed.sum,'
+                    + '" ; ncu --metrics gpc__cycles_elapsed.avg,sm__cycles_elapsed.sum,smsp__inst_executed.sum,'
                     + "sm__warps_active.avg.pct_of_peak_sustained_active,l1tex__t_sectors_pipe_lsu_mem_global_op_ld_lookup_hit.sum,l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum,"
                     + "l1tex__t_sectors_pipe_lsu_mem_global_op_st_lookup_hit.sum,l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum,lts__t_sectors_srcunit_tex_op_read.sum,"
                     + "lts__t_sectors_srcunit_tex_op_write.sum,lts__t_sectors_srcunit_tex_op_read_lookup_hit.sum,lts__t_sectors_srcunit_tex_op_write_lookup_hit.sum,"
@@ -291,7 +291,7 @@ for bench in benchmarks:
                     + cuda_version
                     + '"; export CUDA_VISIBLE_DEVICES="'
                     + options.device_num
-                    + '" ; timeout 5m nv-nsight-cu-cli --target-processes all --metrics gpc__cycles_elapsed.avg --csv '
+                    + '" ; timeout 5m ncu --target-processes all --metrics gpc__cycles_elapsed.avg --csv '
                     + exec_path
                     + " "
                     + str(args)

@@ -8,7 +8,7 @@ from subprocess import Popen, STDOUT
 import sys
 
 this_directory = os.path.dirname(os.path.realpath(__file__)) + "/"
-data_root = os.path.join(this_directory, "..", "..", "hw_run")
+data_root = "/data/peli/ncu-accelsim"
 
 cards_availible = [
     "fermi-gtx480",

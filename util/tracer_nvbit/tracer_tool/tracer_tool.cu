@@ -17,6 +17,7 @@
 #include <string>
 #include <unordered_set>
 #include <vector>
+#include <fstream>  // Added for reading kernel ID file
 /* every tool needs to include this once */
 #include "nvbit_tool.h"
 
@@ -80,6 +81,10 @@ uint64_t dynamic_kernel_limit_end = 0; // 0 means no limit
 
 enum address_format { list_all = 0, base_stride = 1, base_delta = 2 };
 
+/* global control variables for sampling mode */
+bool sample_mode = false;
+std::unordered_set<int> sample_kernel_ids;
+
 void nvbit_at_init() {
   setenv("CUDA_MANAGED_FORCE_DEVICE_ALLOC", "1", 1);
   GET_VAR_INT(
@@ -116,6 +121,38 @@ void nvbit_at_init() {
   GET_VAR_INT(xz_compress_trace, "TRACE_FILE_COMPRESS", 0,
               "Create xz-compressed trace"
               "file");
+              
+  // Added: Read sampling mode configuration
+  const char* sample_env = getenv("SAMPLE");
+  if (sample_env && (strcmp(sample_env, "1") == 0 || 
+                    strcmp(sample_env, "true") == 0 || 
+                    strcmp(sample_env, "TRUE") == 0)) {
+    sample_mode = true;
+    printf("Sampling mode enabled\n");
+    
+    const char* kernelslist_file = getenv("KERNELSLIST");
+    if (kernelslist_file) {
+      std::ifstream kernel_ids_file(kernelslist_file);
+      if (!kernel_ids_file.is_open()) {
+        fprintf(stderr, "Failed to open kernel IDs file: %s\n", kernelslist_file);
+        sample_mode = false;
+      } else {
+        std::string line;
+        while (std::getline(kernel_ids_file, line)) {
+          std::size_t start = line.find('-') + 1;
+          std::size_t end = line.find('.');
+          int kid = std::stoi(line.substr(start, end - start));
+          sample_kernel_ids.insert(kid);
+        }
+        kernel_ids_file.close();
+        printf("Loaded %lu kernel IDs for sampling\n", sample_kernel_ids.size());
+      }
+    } else {
+      fprintf(stderr, "SAMPLE is enabled but KERNELSLIST environment variable not set\n");
+      sample_mode = false;
+    }
+  }
+              
   std::string pad(100, '-');
   printf("%s\n", pad.c_str());
 
@@ -388,9 +425,20 @@ void nvbit_at_cuda_event(CUcontext ctx, int is_exit, nvbit_api_cuda_t cbid,
       CUDA_SAFECALL(cuFuncGetAttribute(&binary_version,
                                        CU_FUNC_ATTRIBUTE_BINARY_VERSION, p->f));
 
-      instrument_function_if_needed(ctx, p->f);
+      // Added: Check if we should trace this kernel based on sampling configuration
+      bool should_instrument = true;
+      if (sample_mode) {
+        should_instrument = (sample_kernel_ids.find(kernelid) != sample_kernel_ids.end());
+        if (should_instrument) {
+          printf("Sampling kernel ID %d\n", kernelid);
+        }
+      }
+      
+      if (should_instrument) {
+        instrument_function_if_needed(ctx, p->f);
+      }
 
-      if (active_region) {
+      if (active_region && should_instrument) {
         nvbit_enable_instrumented(ctx, p->f, true);
         stop_report = false;
       } else {

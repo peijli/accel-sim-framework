@@ -1,7 +1,7 @@
 [submodule "gpu-simulator/gpgpu-sim"]
 	path = gpu-simulator/gpgpu-sim
 	url = git@code.stanford.edu:tambe-lab/gpgpu-sim.git
-	branch = dev
+	branch = dev-peli
 [submodule "util/Dockerfile"]
 	path = util/Dockerfile
 	url = https://github.com/accel-sim/Dockerfile.git

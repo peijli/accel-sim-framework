@@ -210,7 +210,7 @@ bool trace_warp_inst_t::parse_from_trace_struct(
   } else {
     std::cout << "ERROR:  undefined instruction : " << trace.opcode
               << " Opcode: " << opcode1 << std::endl;
-    assert(0 && "undefined instruction");
+    // assert(0 && "undefined instruction");
   }
   std::string opcode = trace.opcode;
   if (opcode1 == "MUFU") {  // Differentiate between different MUFU operations

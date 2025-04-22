@@ -1,9 +1,11 @@
-# Accel-Sim Trace-Driven Front-end
+# Accel-Sim Trace-Driven Simulator Performance Model
+
+> The following document is adopted from the original Accel-Sim documentation at <https://github.com/accel-sim/accel-sim-framework/blob/dev/gpu-simulator/README.md>.
 
 ![Accel-Sim Class Overview](https://accel-sim.github.io/assets/img/accel-sim-class.png)
 
-The Accel-Sim's performance model relies on GPGPU-Sim 4.0 performance model. We created new classes with "exec_" and "trace_" prefix that are inherited from GPGPU-Sim performance model classes, then we moved some function implementations from the performance model to the new inherited classes using virtual functions. These functions are the ones that differ from exec-driven mode versus trace-driven mode. For example, when GPGPU-Sim calls the function "get_next_inst()", the exec_shader_core_ctx implementation will get the next instruction from the functional model, whereas the trace_shader_core_ctx will get the next inst from the traces.
-The blue blocks in the image are maintained in GPGPU-Sim 4.0 repo [here](https://github.com/gpgpu-sim/gpgpu-sim_distribution), whereas the green blocks are maintained by Accel-Sim in this repo.
+The Accel-Sim's performance model relies on GPGPU-Sim 4.2.1 performance model. We created new classes with "exec_" and "trace_" prefix that are inherited from GPGPU-Sim performance model classes, then we moved some function implementations from the performance model to the new inherited classes using virtual functions. These functions are the ones that differ from exec-driven mode versus trace-driven mode. For example, when GPGPU-Sim calls the function "get_next_inst()", the exec_shader_core_ctx implementation will get the next instruction from the functional model, whereas the trace_shader_core_ctx will get the next inst from the traces.
+The blue blocks in the image are maintained in GPGPU-Sim 4.2.1 repo [here](https://github.com/gpgpu-sim/gpgpu-sim_distribution), whereas the green blocks are maintained by Accel-Sim in this repo.
 
 Our new frontend supports both vISA (PTX) execution-driven and mISA (SASS) trace-driven simulation. In traced-riven mode, mISA traces are converted into an ISA-independent intermediate representation, that has a 1:1 correspondence to the original SASS instructions. We generate the traces from NVIDIA GPUs using Accel-Sim’s tracer tool that is built on top of Nvbit. For further details about the tracer, see [this](https://github.com/accel-sim/accel-sim-framework/blob/dev/util/tracer_nvbit/README.md). These compatible traces are parsed by our [trace-parser](https://github.com/accel-sim/accel-sim-framework/tree/dev/gpu-simulator/trace-parser) component and feed up the performance model with these traces. The trace parser is a standalone component and can be utilized in other simulation engines for different use cases.
 

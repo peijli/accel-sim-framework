@@ -1,3 +1,12 @@
+# GainSight Fork of Accel-Sim
+
+Apr 22, 2025.
+
+Changes since v1.3.0:
+
+1. Added support for the latest version of GPGPU-Sim (v4.2), along with changes to the memory tracing functionality introduced in the custom GainSight fork.
+2. Added support for the latest version of Nvbit (v1.7).
+3. Added preliminiary support for NVIDIA Hopper architecture traces.
 
 # Release v1.3.0
 

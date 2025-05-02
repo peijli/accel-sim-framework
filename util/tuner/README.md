@@ -1,5 +1,9 @@
 
   # Accel-Sim Tuner
+
+> [!warning]
+> The Accel-Sim Tuner is not an integral part of the GainSight project and is not required to run the GainSight profiler. The following documentation and any related files are provided for reference only. The GainSight project does not provide support for the Accel-Sim Tuner, and users are encouraged to refer to the original Accel-Sim developers for any questions or issues related to the Tuner.
+
   This is a tool that tunes your Accel-Sim performance model to the underline hardware. In this process, we try to generate GPGPU-Sim and Accel-Sim configuration files that match and model the hardware to the best effort.
 
   ![Accel-Sim Class Overview](https://accel-sim.github.io/assets/img/tuner.png)

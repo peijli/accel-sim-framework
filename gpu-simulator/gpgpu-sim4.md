@@ -1,5 +1,8 @@
 # GPGPU-SIM 4.x Performance Model
 
+> [!note]
+> The following document is adopted from the original GPGPU-Sim documentation at <https://github.com/accel-sim/accel-sim-framework/blob/release/gpu-simulator/gpgpu-sim4.md> and originally written by Khairy et al.
+
 <p><a name="gpgpusim4"></a></p>
 
 This article describes the major changes that have been made in GPGPU-Sim version 4.x. If you are not familiar already with GPGPU-Sim, please see the original [GPGPU-Sim ISPASS paper](https://people.ece.ubc.ca/aamodt/papers/gpgpusim.ispass09.pdf), [GPGPU-Sim 3.x tutorial](http://www.gpgpu-sim.org/micro2012-tutorial/), [videos](https://www.youtube.com/channel/UCMZLxSL7Ibn6uCvwdZcGqFQ/videos) and [GPGPU-Sim 3.x manual](http://gpgpu-sim.org/manual/index.php/Main_Page).
@@ -35,7 +38,7 @@ In sub_core model, warp schedulers are restrictively partitioned the pipeline, a
 
 <img src="https://accel-sim.github.io/assets/img/subcore2.png" width="550" height="500">
 
-Also, in trace-driven mode, we provide the flexibility and ability to add new execution units without the need to update the codebase. This ensures that when GPU vendor adds new domain-specific execution unit, such as tensor cores as in Volta or unified data path (UDP) as in Turing, we can adapt our model to this and add the new execution unit very quickly. To add a new specialized unit, the user declares the new unit in the configuration file as shown below and maps the machine ISA op codes that use this unit in the ISA def file. See an example of ISA Def file [here](https://github.com/accel-sim/accel-sim-framework/blob/dev/gpu-simulator/ISA_Def/volta_opcode.h).
+Also, in trace-driven mode, we provide the flexibility and ability to add new execution units without the need to update the codebase. This ensures that when GPU vendor adds new domain-specific execution unit, such as tensor cores as in Volta or unified data path (UDP) as in Turing, we can adapt the Accel-Sim model to this and add the new execution unit very quickly. To add a new specialized unit, the user declares the new unit in the configuration file as shown below and maps the machine ISA op codes that use this unit in the ISA def file. See an example of ISA Def file [here](https://github.com/accel-sim/accel-sim-framework/blob/dev/gpu-simulator/ISA_Def/volta_opcode.h).
 
 ```
 # We support up to 8 specialized units defined in GPGPU-Sim

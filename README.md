@@ -3,6 +3,9 @@
 This repository is forked from [Accel-Sim version 1.3.0](https://github.com/accel-sim/accel-sim-framework/tree/v1.3.0) and contains the necessary components to work with the GainSight profiling framework.
 Please see the [Release Notes](release-notes.md) for more details on the changes made to the original Accel-Sim framework.
 
+> [!note]
+> Please refer to the [GainSight website](https://gainsight.stanford.edu/backend/gpu-sim/) for the most up-to-date information on how to use this specific fork of Accel-Sim. The following legacy information is provided for reference only.
+
 ## Citations
 
 The [ISCA 2020 paper](https://conferences.computer.org/isca/pdfs/ISCA2020-4QlDegUf3fKiwUXfV0KdCm/466100a473/466100a473.pdf)
@@ -15,7 +18,7 @@ Accel-Sim: An Extensible Simulation Framework for Validated GPU Modeling,
 in 2020 ACM/IEEE 47th Annual International Symposium on Computer Architecture (ISCA)
 ```
 
-This repository also includes AccelWattch: A Power Modeling Framework for Modern GPUs. The [MICRO 2021 paper](http://paragon.cs.northwestern.edu/papers/2021-MICRO-AccelWattch-Kandiah.pdf) introduces AccelWattch. Please look at our [AccelWattch MICRO'21 Artifact Manual](https://code.stanford.edu/tambe-lab/gainsight/-/wikis/home/Backend/GPU-Simulation-Backend/AccelWattch) for detailed information on various AccelWattch components. For information on just running AccelWattch, please look at the AccelWattch Overview section in this read-me.
+This repository also includes AccelWattch: A Power Modeling Framework for Modern GPUs. The [MICRO 2021 paper](http://paragon.cs.northwestern.edu/papers/2021-MICRO-AccelWattch-Kandiah.pdf) by Kandiah, et al. introduces AccelWattch. Please look at the [AccelWattch MICRO'21 Artifact Manual](https://github.com/accel-sim/accel-sim-framework/blob/release/AccelWattch.md) for detailed information on various AccelWattch components. For information on just running AccelWattch, please look at the AccelWattch Overview section in this read-me.
 If you use any component of AccelWattch, please cite:
 
 ```
@@ -34,12 +37,12 @@ GainSight: Application-Guided Profiling for Composing Heterogeneous On-Chip Memo
 ## Dependencies
 
 This package is meant to be run on a modern linux distro.
-Please refer to <https://code.stanford.edu/tambe-lab/gainsight/-/wikis/home/Installation> for the most up-to-date instructions on how to run GainSight's fork of Accel-Sim along with other components of GainSight.
+Please refer to <https://gainsight.stanford.edu/installation/> for the most up-to-date instructions on how to run GainSight's fork of Accel-Sim along with other components of GainSight.
 
 ## Overview
 
 The code for the Accel-Sim and AccelWattch frameworks are in this repo. Accel-Sim 1.3.0 uses the
-[GPGPU-Sim 4.2.1]([gpu-simulator/gpgpu-sim4.md](https://code.stanford.edu/tambe-lab/gainsight/-/wikis/home/Backend/GPU-Simulation-Backend/GPGPU-4)) performance model, which was released as part of the original
+[GPGPU-Sim 4.2.1]([gpu-simulator/gpgpu-sim4.md](https://code.stanford.edu/tambe-lab/accel-sim/-/blob/dev/gpu-simulator/gpgpu-sim4.md)) performance model, which was released as part of the original
 Accel-Sim paper. Building the trace-based Accel-Sim will pull the right version of
 GPGPU-Sim 4.2.1 and the AccelWattch power model to use in Accel-Sim. AccelWattch replaces the GPUWattch power model in GPGPU-Sim 4.2.1.
 
@@ -48,7 +51,7 @@ them with different versions of CUDA. If you use/extend this app framework, it m
 with a few simple command lines. The instructions in this README will take you through how to use Accel-Sim with
 the apps in from this collection as well as just on your own, with your own apps.
 
-AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also included. For more information on these benchmarks, please look at our [MICRO 2021 paper](http://paragon.cs.northwestern.edu/papers/2021-MICRO-AccelWattch-Kandiah.pdf) and [AccelWattch MICRO'21 Artifact Manual](https://code.stanford.edu/tambe-lab/gainsight/-/wikis/home/Backend/GPU-Simulation-Backend/AccelWattch).
+AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also included. For more information on these benchmarks, please look at Kandiah et al.'s [MICRO 2021 paper](http://paragon.cs.northwestern.edu/papers/2021-MICRO-AccelWattch-Kandiah.pdf) and [AccelWattch MICRO'21 Artifact Manual](https://github.com/accel-sim/accel-sim-framework/blob/release/AccelWattch.md).
 
 ## Accel-Sim Components
 
@@ -66,7 +69,7 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     *A simple example*
 
     The following example demonstrates how to trace the simple rodinia functional tests
-    that get run in our travis regressions:
+    that get run in the upstream Accel-Sim repository's Travis CI.
 
     ```bash
     # Make sure CUDA_INSTALL_PATH is set, and PATH includes nvcc
@@ -95,7 +98,7 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     ```
     and follow the instructions.
 
-2. **Accel-Sim SASS Frontend and Simulation Engine**: A simulator frontend that consumes SASS traces and feeds them into a performance model. The intial release of Accel-Sim coincides with the release of [GPGPU-Sim 4.2.1]([gpu-simulator/gpgpu-sim4.md](https://code.stanford.edu/tambe-lab/gainsight/-/wikis/home/Backend/GPU-Simulation-Backend/GPGPU-4)), which acts as the detailed performance model. To build the Accel-Sim simulator that uses the traces, do the following:
+2. **Accel-Sim SASS Frontend and Simulation Engine**: A simulator frontend that consumes SASS traces and feeds them into a performance model. The intial release of Accel-Sim coincides with the release of [GPGPU-Sim 4.2.1]([gpu-simulator/gpgpu-sim4.md](https://code.stanford.edu/tambe-lab/accel-sim/-/blob/dev/gpu-simulator/gpgpu-sim4.mds)), which acts as the detailed performance model. To build the Accel-Sim simulator that uses the traces, do the following:
     ```bash
     pip3 install -r requirements.txt
     source ./gpu-simulator/setup_environment.sh
@@ -136,13 +139,14 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     ```bash
     /gpu-simulator/bin/release/accel-sim.out -trace ./hw_run/rodinia_2.0-ft/9.1/backprop-rodinia-2.0-ft/4096___data_result_4096_txt/traces/kernelslist.g -config ./gpu-simulator/gpgpu-sim/configs/tested-cfgs/SM7_QV100/gpgpusim.config -config ./gpu-simulator/configs/tested-cfgs/SM7_QV100/trace.config
     ```
-    However, we encourage you to use our workload launch manager 'run_simulations' script as shown above, which will greatly simplify the simulation process and increase productivity.
+    <!-- However, we encourage you to use our workload launch manager 'run_simulations' script as shown above, which will greatly simplify the simulation process and increase productivity. -->
+    However, we encourage you to utilize the scripts in <https://code.stanford.edu/tambe-lab/gainsight/-/tree/master/scripts> and <https://code.stanford.edu/tambe-lab/gainsight/-/tree/master/backend/python-scripts> to run the simulator and collect the stats, which will greatly simplify the simulation process and increase productivity.
 
     To understand what is going on and how to just run the simulator in isolation without the framework, read [this](https://github.com/accel-sim/accel-sim-framework/tree/dev/util/job_launching/README.md).
 
     To better undersatnd the Accel-Sim front-end and the interface with GPGPU-Sim, read [this](https://github.com/accel-sim/accel-sim-framework/blob/dev/gpu-simulator/README.md).
 
-3. **Accel-Sim Correlator**: A tool that matches, plots and correlates statistics from the performance model with real hardware statistics generated by profiling tools. To use the correlator, you must first generate hardware output and simulation statistics. To generate output from the GPU, use the scripts in [./util/hw_stats](./util/hw_stats).
+<!-- 3. **Accel-Sim Correlator**: A tool that matches, plots and correlates statistics from the performance model with real hardware statistics generated by profiling tools. To use the correlator, you must first generate hardware output and simulation statistics. To generate output from the GPU, use the scripts in [./util/hw_stats](./util/hw_stats).
 For example, to generate the profiler numbers for the short-running apps in our running example, do the following:
 Note that this step assumes you have already built the apps using the instructions from (1).
 ```bash
@@ -214,4 +218,4 @@ For a true validation, you should attempt correlating the fully-scaled set of ap
   ```
 
   The tuner.py script will parse the microbenchmarks output and generate a folder with the same device name (e.g. "RTX_3060"). The folder will contain the config files for GPGPU-Sim performance model and Accel-Sim trace-driven front-end that matche and model the underline hardware as much as possible. For more detilas about the Accel-Sim tuner and the microbemcakring suite, read [this](https://github.com/accel-sim/accel-sim-framework/tree/dev/util/tuner#readme).
-
+ -->

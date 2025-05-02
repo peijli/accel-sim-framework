@@ -1,6 +1,7 @@
 # Accel-Sim Trace-Driven Simulator Performance Model
 
-> The following document is adopted from the original Accel-Sim documentation at <https://github.com/accel-sim/accel-sim-framework/blob/dev/gpu-simulator/README.md>.
+> [!note]
+> The following document is adopted from the original Accel-Sim documentation at <https://github.com/accel-sim/accel-sim-framework/blob/dev/gpu-simulator/README.md> originally written by Khairy et al. and Kandiah et al.
 
 ![Accel-Sim Class Overview](https://accel-sim.github.io/assets/img/accel-sim-class.png)
 

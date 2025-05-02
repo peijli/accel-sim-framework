@@ -1,5 +1,8 @@
 # Quick bar-charts
 
+> [!warning]
+> The Accel-Sim Correlator is not an integral part of the GainSight project and is not required to run the GainSight profiler. The following documentation and any related files are provided for reference only. The GainSight project does not provide support for this tool, and users are encouraged to refer to the original Accel-Sim developers for any questions or issues.
+
 * Make sure CUDA\_INSTALL\_PATH is set and bin/lib directories are in PATH and LD\_LIBRARY\_PATH
 * You can use `./util/job_launching/get_stats.py` to generate csvs that can be plotted in any way you like.
     In this folder `./plot-get-stats.py` provides a quick way to generate bar charts from the output of `./get-stats.py`

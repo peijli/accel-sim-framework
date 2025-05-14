@@ -184,7 +184,7 @@ void instrument_function_if_needed(CUcontext ctx, CUfunction func) {
     const std::vector<Instr *> &instrs = nvbit_get_instrs(ctx, f);
     if (verbose) {
       printf("Inspecting function %s at address 0x%lx\n",
-             nvbit_get_func_name(ctx, f), nvbit_get_func_addr(f), true);
+             nvbit_get_func_name(ctx, f), nvbit_get_func_addr(ctx, f));
     }
 
     uint32_t cnt = 0;
@@ -462,7 +462,7 @@ void nvbit_at_cuda_event(CUcontext ctx, int is_exit, nvbit_api_cuda_t cbid,
         }
 
         fprintf(resultsFile, "-kernel name = %s\n",
-                nvbit_get_func_name(ctx, p->f, true));
+                nvbit_get_func_name(ctx, p->f));
         fprintf(resultsFile, "-kernel id = %d\n", kernelid);
         fprintf(resultsFile, "-grid dim = (%d,%d,%d)\n", p->gridDimX,
                 p->gridDimY, p->gridDimZ);
@@ -505,7 +505,7 @@ void nvbit_at_cuda_event(CUcontext ctx, int is_exit, nvbit_api_cuda_t cbid,
       unsigned threads = p->blockDimX * p->blockDimY * p->blockDimZ;
 
       fprintf(statsFile, "%s, %s, %d, %d, %d, %d, %d, %d, %d, %d, ", buffer,
-              nvbit_get_func_name(ctx, p->f, true), p->gridDimX, p->gridDimY,
+              nvbit_get_func_name(ctx, p->f), p->gridDimX, p->gridDimY,
               p->gridDimZ, blocks, p->blockDimX, p->blockDimY, p->blockDimZ,
               threads);
 

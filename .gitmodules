@@ -1,4 +1,4 @@
 [submodule "gpu-simulator/gpgpu-sim"]
 	path = gpu-simulator/gpgpu-sim
-	url = git@code.stanford.edu:tambe-lab/gpgpu-sim.git
+	url = https://github.com/peijli/gpgpu-sim.git
 	branch = dev

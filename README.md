@@ -4,7 +4,7 @@ This repository is forked from [Accel-Sim version 1.3.0](https://github.com/acce
 Please see the [Release Notes](release-notes.md) for more details on the changes made to the original Accel-Sim framework.
 
 > [!note]
-> Please refer to the [GainSight website](https://gainsight.stanford.edu/backend/gpu-sim/) for the most up-to-date information on how to use this specific fork of Accel-Sim. The following legacy information is provided for reference only.
+> Please refer to the [GainSight wiki](https://github.com/peijli/gainsight/wiki/GPU-Simulation-Backend) for the most up-to-date information on how to use this specific fork of Accel-Sim. The following legacy information is provided for reference only.
 
 ## Citations
 
@@ -37,16 +37,16 @@ GainSight: Application-Guided Profiling for Composing Heterogeneous On-Chip Memo
 ## Dependencies
 
 This package is meant to be run on a modern linux distro.
-Please refer to <https://gainsight.stanford.edu/installation/> for the most up-to-date instructions on how to run GainSight's fork of Accel-Sim along with other components of GainSight.
+Please refer to <https://github.com/peijli/gainsight/wiki/Installation> for the most up-to-date instructions on how to run GainSight's fork of Accel-Sim along with other components of GainSight.
 
 ## Overview
 
 The code for the Accel-Sim and AccelWattch frameworks are in this repo. Accel-Sim 1.3.0 uses the
-[GPGPU-Sim 4.2.1]([gpu-simulator/gpgpu-sim4.md](https://code.stanford.edu/tambe-lab/accel-sim/-/blob/dev/gpu-simulator/gpgpu-sim4.md)) performance model, which was released as part of the original
+[GPGPU-Sim 4.2.1](gpu-simulator/gpgpu-sim4.md) performance model, which was released as part of the original
 Accel-Sim paper. Building the trace-based Accel-Sim will pull the right version of
 GPGPU-Sim 4.2.1 and the AccelWattch power model to use in Accel-Sim. AccelWattch replaces the GPUWattch power model in GPGPU-Sim 4.2.1.
 
-There is an additional repo, [Accel-Sim Benchmarks](https://code.stanford.edu/tambe-lab/accel-sim-benchmarks.git), forked from <https://github.com/accel-sim/gpu-app-collection>, where we have collected a set of common GPU applications and a common infrastructure for building
+There is an additional repo, [GPU App Collection](https://github.com/accel-sim/gpu-app-collection) (GainSight used a lightly modified fork named Accel-Sim Benchmarks, which was hosted on `code.stanford.edu` and has not been migrated), where we have collected a set of common GPU applications and a common infrastructure for building
 them with different versions of CUDA. If you use/extend this app framework, it makes Accel-Sim easily usable
 with a few simple command lines. The instructions in this README will take you through how to use Accel-Sim with
 the apps in from this collection as well as just on your own, with your own apps.
@@ -62,9 +62,13 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     ```bash
     export CUDA_INSTALL_PATH=<your_cuda>
     export PATH=$CUDA_INSTALL_PATH/bin:$PATH
+    export PROJECT_ROOT=<path_to_gainsight_checkout>
     ./util/tracer_nvbit/install_nvbit.sh
     make -C ./util/tracer_nvbit/
     ```
+
+    In GainSight, NVBit comes from the `lib/nvbit_release` submodule ([peijli/NVBit](https://github.com/peijli/NVBit), branch `gainsight`).
+    NVIDIA's proprietary NVBit core is not stored in git, so `install_nvbit.sh` runs `lib/nvbit_release/fetch_nvbit_core.sh` to download it from the official NVBit 1.7.4 release, then links it into `util/tracer_nvbit/nvbit_release`.
     ---
     *A simple example*
 
@@ -75,7 +79,7 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     # Make sure CUDA_INSTALL_PATH is set, and PATH includes nvcc
 
     # Get the applications, their data files and build them:
-    git clone https://code.stanford.edu/tambe-lab/accel-sim-benchmarks.git
+    git clone https://github.com/accel-sim/gpu-app-collection.git accel-sim-benchmarks
     source ./accel-sim-benchmarks/src/setup_environment
     make -j -C ./accel-sim-benchmarks/src rodinia_2.0-ft
     make -C ./accel-sim-benchmarks/src data
@@ -98,7 +102,7 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     ```
     and follow the instructions.
 
-2. **Accel-Sim SASS Frontend and Simulation Engine**: A simulator frontend that consumes SASS traces and feeds them into a performance model. The intial release of Accel-Sim coincides with the release of [GPGPU-Sim 4.2.1]([gpu-simulator/gpgpu-sim4.md](https://code.stanford.edu/tambe-lab/accel-sim/-/blob/dev/gpu-simulator/gpgpu-sim4.mds)), which acts as the detailed performance model. To build the Accel-Sim simulator that uses the traces, do the following:
+2. **Accel-Sim SASS Frontend and Simulation Engine**: A simulator frontend that consumes SASS traces and feeds them into a performance model. The intial release of Accel-Sim coincides with the release of [GPGPU-Sim 4.2.1](gpu-simulator/gpgpu-sim4.md), which acts as the detailed performance model. To build the Accel-Sim simulator that uses the traces, do the following:
     ```bash
     pip3 install -r requirements.txt
     source ./gpu-simulator/setup_environment.sh
@@ -140,7 +144,7 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     /gpu-simulator/bin/release/accel-sim.out -trace ./hw_run/rodinia_2.0-ft/9.1/backprop-rodinia-2.0-ft/4096___data_result_4096_txt/traces/kernelslist.g -config ./gpu-simulator/gpgpu-sim/configs/tested-cfgs/SM7_QV100/gpgpusim.config -config ./gpu-simulator/configs/tested-cfgs/SM7_QV100/trace.config
     ```
     <!-- However, we encourage you to use our workload launch manager 'run_simulations' script as shown above, which will greatly simplify the simulation process and increase productivity. -->
-    However, we encourage you to utilize the scripts in <https://code.stanford.edu/tambe-lab/gainsight/-/tree/master/scripts> and <https://code.stanford.edu/tambe-lab/gainsight/-/tree/master/backend/python-scripts> to run the simulator and collect the stats, which will greatly simplify the simulation process and increase productivity.
+    However, we encourage you to utilize the scripts in <https://github.com/peijli/gainsight/tree/master/scripts> and <https://github.com/peijli/gainsight/tree/master/backend/python-scripts> to run the simulator and collect the stats, which will greatly simplify the simulation process and increase productivity.
 
     To understand what is going on and how to just run the simulator in isolation without the framework, read [this](https://github.com/accel-sim/accel-sim-framework/tree/dev/util/job_launching/README.md).
 

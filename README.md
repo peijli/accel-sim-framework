@@ -108,6 +108,9 @@ AccelWattch microbenchmarks and AccelWattch validation set benchmarks are also i
     source ./gpu-simulator/setup_environment.sh
     make -j -C ./gpu-simulator/
     ```
+
+    > [!note]
+    > **Inside GainSight**, skip `pip3 install -r requirements.txt`: these packages are part of the uv environment in [GainSight's `pyproject.toml`](https://github.com/peijli/gainsight/blob/master/pyproject.toml). Run `uv sync` in the GainSight repository root instead (see the [installation guide](https://github.com/peijli/gainsight/wiki/Installation#7-install-python-dependencies)). `requirements.txt` remains for using this fork on its own.
     This will produce an executable in:
     ```bash
     ./gpu-simulator/bin/release/accel-sim.out
